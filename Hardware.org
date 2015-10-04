@@ -12,14 +12,30 @@ You will also need the following:
 - Wire cutter
 
 *** Connections
-Your goal is to connect +5V, Gnd, and the SPI1 port of your two Olimex development boards together.
+Your goal is to connect +5V, Gnd, and the SPI1 port of your two Olimex development boards together. 
 |Signal name|MCU pinout|H405 pinout|H407 pinout|
 |-----------+----------+-----------+-----------|
 |+5V||EXT2-26|CON1 5V|
 |GND||EXT2-6|CON1 GND|
 |GND2||EXT1-6|CON4 GND|
+|nTX_OK|PA3|EXT2-10|CON3 D0|
 |SPI1_nSS|PA4|EXT2-11|CON4 D10|
 |SPI1_SCK|PA5|EXT1-18|CON4 D13|
 |SPI1_MISO|PA6|EXT1-14|CON4 D12|
 |SPI1_MOSI|PA7|EXT1-22|CON4 D11|
+
+Here is the same information in pictures:
+
+[[https://github.com/robertfisk/USG/blob/USG_0.9/Doc_images/STM32-H405%20pinouts.jpg]]
+[[https://github.com/robertfisk/USG/blob/USG_0.9/Doc_images/STM32-H407%20pinouts.jpg]]
+
+Position the H405 board (smaller) on top of the H407 board (larger) with the USB connectors facing in opposite directions. Use the 1mm tinned copper wire to link the boards together. When all required connections are in place the wire will provide adequate mechanical support.
+
+The H407 board comes with handy rubber feet, but be aware they require some determined twisting to insert. When you are done you should have something like this:
+
+[[https://github.com/robertfisk/USG/blob/USG_0.9/Doc_images/USGv0.9%201.JPG]]
+[[https://github.com/robertfisk/USG/blob/USG_0.9/Doc_images/USGv0.9%202.JPG]]
+
+*** Next steps
+To load in the USG firmware, see the (firmware) page!
 
