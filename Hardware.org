@@ -37,5 +37,4 @@ The H407 board comes with handy rubber feet, but be aware they require some dete
 [[https://github.com/robertfisk/USG/blob/USG_0.9/Doc_images/USGv0.9%202.JPG]]
 
 *** Next steps
-To load in the USG firmware, see the (firmware) page!
-
+To load in the USG firmware, see the [[https://github.com/robertfisk/USG/wiki/Firmware][firmware page!]]
