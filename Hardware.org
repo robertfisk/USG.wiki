@@ -1,0 +1,25 @@
+As the USG project is still in the beta testing phase, no hardware designs are available. Fortunately the beta firmware is designed to be installed on readily available development boards, so that you can build your own.
+
+** Build your own USG v0.9
+You will first need to purchase the following hardware from Olimex:
+- 1x STM32-H405 with USB device port: [[https://www.olimex.com/Products/ARM/ST/STM32-H405/]]
+- 1x STM32-H407 with USB host port: [[https://www.olimex.com/Products/ARM/ST/STM32-H407/]]
+- 1x OpenOCD-compatible JTAG programmer, recommend: [[https://www.olimex.com/Products/ARM/JTAG/ARM-USB-TINY/]]
+
+You will also need the following:
+- Soldering iron, solder, and a bit of soldering experience
+- 20cm of 1mm diameter tinned copper wire
+- Wire cutter
+
+*** Connections
+Your goal is to connect +5V, Gnd, and the SPI1 port of your two Olimex development boards together.
+|Signal name|MCU pinout|H405 pinout|H407 pinout|
+|-----------+----------+-----------+-----------|
+|+5V||EXT2-26|CON1 5V|
+|GND||EXT2-6|CON1 GND|
+|GND2||EXT1-6|CON4 GND|
+|SPI1_nSS|PA4|EXT2-11|CON4 D10|
+|SPI1_SCK|PA5|EXT1-18|CON4 D13|
+|SPI1_MISO|PA6|EXT1-14|CON4 D12|
+|SPI1_MOSI|PA7|EXT1-22|CON4 D11|
+
