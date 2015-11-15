@@ -7,9 +7,10 @@ You will first need to purchase the following hardware from Olimex:
 - 1x OpenOCD-compatible JTAG programmer, recommend: [[https://www.olimex.com/Products/ARM/JTAG/ARM-USB-TINY/]]
 
 You will also need the following:
-- Soldering iron, solder, and a bit of soldering experience
+- 1x 0.1uF through-hole capacitor, ceramic or monolithic type
 - 20cm of 1mm diameter tinned copper wire
-- Wire cutter
+- Wire cutters
+- Soldering iron, solder, and a bit of soldering experience
 
 *** Connections
 Your goal is to connect +5V, Gnd, and the SPI1 port of your two Olimex development boards together. 
@@ -35,6 +36,13 @@ The H407 board comes with handy rubber feet, but be aware they require some dete
 
 [[https://github.com/robertfisk/USG/blob/USG_0.9/Doc_images/USGv0.9%201.JPG]]
 [[https://github.com/robertfisk/USG/blob/USG_0.9/Doc_images/USGv0.9%202.JPG]]
+
+
+*** Bugfix the H405 board
+Under heavy use, the H405 board will occasionally glitch out and your USG will crash. To fix this you need to add a 0.1uF filter capacitor to the CPU's reset line. The easiest way to do so is by soldering it across the pins of the reset button, as below.
+
+[[https://github.com/robertfisk/USG/blob/USG_0.9/Doc_images/H405_reset_cap.jpg]]
+
 
 *** Next steps
 To load in the USG firmware, see the [[https://github.com/robertfisk/USG/wiki/Firmware][firmware page!]]
