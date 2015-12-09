@@ -1,4 +1,4 @@
-As the USG project is still in the beta testing phase, no hardware designs are available. Fortunately the beta firmware is designed to be installed on readily available development boards, so that you can build your own.
+Right now you can't buy a USG. Fortunately the firmware is designed to be installed on readily available development boards, so that you can build your own.
 
 ** Build your own USG v0.9
 You will first need to purchase the following hardware from Olimex:
