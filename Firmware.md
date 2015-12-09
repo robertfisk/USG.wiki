@@ -6,7 +6,7 @@ Note: The instructions below are written without any testing whatsoever. I may h
 ## Install firmware development environment
 1. Follow the excellent documentation to [install GNU ARM Eclipse](http://gnuarmeclipse.github.io/install/). You will need the ARM Toolchain, Windows Build Tools if you run Windows, OpenOCD, Eclipse CDT, and the GNU ARM Eclipse plugins. And finally set up a new workspace according to the instructions.
 
-2. Clone the USG repository, and make sure you checkout the USG_0.9 branch to match your hand-made v0.9 hardware.
+2. Clone the USG repository, and make sure you checkout the correct branch. Use the USG_0.9 branch if you have DIY v0.9 hardware, or the USG_1.0 branch if you have prototype v1.0 hardware.
 
 3. Import the Upstream and Downstream folders into your Eclipse workspace. Because the USG reverses the USB paradigm of a host being 'higher' than a device, 'Upstream' refers to the processor connecting to your host computer, and 'Downstream' refers to the processor connecting to your attached USB device.
 
