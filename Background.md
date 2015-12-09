@@ -35,6 +35,7 @@ The USG is currently in beta, so calibrate your expectations accordingly!
 
 ## Hardware
 The first generation of USG hardware supports full-speed USB only, i.e. 12Mbps. If it proves sufficiently popular a high-speed 480Mbps version may be developed later.
+
 Custom hardware is under development, but is not yet in production. If you want to get your hands on one now you will have to build one yourself out of development boards. See the [DIY Hardware page](https://github.com/robertfisk/USG/wiki/Hardware-(DIY-v0.9)) for details.
 
 ## Firmware
