@@ -1,5 +1,5 @@
 ## What is this project all about?
-Read [the Background page](https://github.com/robertfisk/USG/wiki/Background) to find out!
+Read the [Background page](https://github.com/robertfisk/USG/wiki/Background) to find out!
 ## Hardware
 If you want to try out the USG, at this point in time you will have to build one yourself. The DIY Hardware page will show you how to [build a USG v0.9.](https://github.com/robertfisk/USG/wiki/Hardware-(DIY-v0.9))
 ## Firmware
