@@ -5,4 +5,4 @@ If you want to try out the USG, at this point in time you will have to build one
 ## Firmware
 See here for how to set up a firmware development environment and [install firmware on your USG.](https://github.com/robertfisk/USG/wiki/Firmware)
 ## LED Diagnostics
-The USG has two LEDs that it uses to indicate fault conditions. Find out [what the blinkenlights mean.](https://github.com/robertfisk/USG/wiki/LED-Diagnostics)
+The USG has two LEDs to indicate fault conditions. Find out [what the blinkenlights mean.](https://github.com/robertfisk/USG/wiki/LED-Diagnostics)
