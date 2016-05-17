@@ -1,9 +1,8 @@
 # Introduction
-
 For over a decade, USB has been the universal peripheral interface for personal computers. In the past your computer trusted every connected device, and little effort was made to defend against malicious devices. But every USB device is actually a small embedded computer (microprocessor) that runs software you cannot control. So what would happen if malicious software were loaded into a USB device? How much damage could it do?
 
 # BadUSB
-Any USB device can be turned bad by loading malicious firmware into its microprocessor, either during the manufacturing process or during daily use. There are three classes of attack a BadUSB device can perform against a host computer.
+Any USB device [can be turned bad](https://srlabs.de/badusb/) by loading malicious firmware into its microprocessor, either during the manufacturing process or during daily use. There are three classes of attack a BadUSB device can perform against a host computer.
 
 1. USB driver exploits: A device can supply maliciously malformed data to USB host software running on the computer. This can exploit bugs in the USB host driver, or any of the hundreds of USB device drivers found on a typical operating system. These device drivers run with system privileges, are often developed by third parties, and are rarely tested against unexpected or malformed input.
 
