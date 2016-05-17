@@ -10,15 +10,15 @@ You will also need the following:
 - 1x 0.1uF through-hole capacitor, ceramic or monolithic type
 - 20cm of 1mm diameter tinned copper wire
 - Wire cutters
-- Soldering iron, solder, and a bit of soldering experience
+- Soldering iron, solder, and some soldering experience
 
 *** Connections
 Your goal is to connect +5V, Gnd, and the SPI1 port of your two Olimex development boards together. 
 |Signal name|MCU pinout|H405 pinout|H407 pinout|
 |-----------+----------+-----------+-----------|
-|+5V||EXT2-26|CON1 5V|
-|GND||EXT2-6|CON1 GND|
-|GND2||EXT1-6|CON4 GND|
+|+5V|-|EXT2-26|CON1 5V|
+|GND|-|EXT2-6|CON1 GND|
+|GND2|-|EXT1-6|CON4 GND|
 |nTX_OK|PA3|EXT2-10|CON3 D0|
 |SPI1_nSS|PA4|EXT2-11|CON4 D10|
 |SPI1_SCK|PA5|EXT1-18|CON4 D13|
@@ -45,4 +45,4 @@ Under heavy use, the H405 board will occasionally glitch out and your USG will c
 
 
 *** Next steps
-To load in the USG firmware, see the [[https://github.com/robertfisk/USG/wiki/Firmware][firmware page!]]
+To load in the USG firmware, see the [[https://github.com/robertfisk/USG/wiki/Firmware-Development-Environment][firmware page!]]
