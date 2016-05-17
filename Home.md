@@ -33,7 +33,7 @@ Custom hardware is under development, but is not yet in production. If you want 
 ## Firmware
 The USG firmware currently supports mass storage devices only. HID support is planned for the near future, in between hardware development efforts.
 
-See here for how to set up a firmware development environment and [install firmware on your USG.](https://github.com/robertfisk/USG/wiki/Firmware)
+See here for how to set up a firmware development environment and [install firmware on your USG.](https://github.com/robertfisk/USG/wiki/Firmware-Development-Environment)
 
 ## LED Diagnostics
 The USG has two LEDs to indicate fault conditions. Find out [what the blinkenlights mean.](https://github.com/robertfisk/USG/wiki/LED-Diagnostics)
