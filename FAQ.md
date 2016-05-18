@@ -1,5 +1,9 @@
 This page will attempt to answer all your questions about the USG!
 
+### **Q.** What devices does the USG support?
+
+**A.** Right now, the USG supports mass storage (flash drives) and HID mice. Keyboard support is coming soon.
+
 ### **Q.** Can I use a hub with the USG?
 
 **A.** The USG does not support hubs on it's downstream (device) side, for a very good reason. A malicious USB device can hide a hub inside itself to connect a second function, which can then do unexpected and bad things to your computer. See Type 2 (hidden functionality) attacks [in the introduction](https://github.com/robertfisk/USG/wiki#badusb).
@@ -7,6 +11,10 @@ This page will attempt to answer all your questions about the USG!
 So the rule is one USG, one USB device.
 
 Note that you can use hubs on the USG's upstream (computer) side. However this does come with a security risk, as that hub can also be programmed as a BadUSB and attack your computer. Think twice before using a hub, particularly one that has been attached to other computers.
+
+### **Q.** Can the USG protect the firmware on my device from a malicious host computer?
+
+**A.** Yes. The USG uses two microprocessors to create a bi-directional firewall, and only a restricted set of commands are allowed to pass through. So a malicious host cannot alter a USB device's firmware.
 
 ### **Q.** Does it have a red flashing light to tell me when a USB device is bad?
 
