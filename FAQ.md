@@ -16,6 +16,10 @@ Note that you can use hubs on the USG's upstream (computer) side. However this d
 
 **A.** Yes. The USG uses two microprocessors to create a bi-directional firewall, and only a restricted set of commands are allowed to pass through. So a malicious host cannot alter a USB device's firmware.
 
+### **Q.** How fast is the USG?
+
+**A.** Version 1 of the USG uses 12Mbps hardware, so your mass storage transfers will run at around 1Mbyte per second. If you want to see faster speeds, support the project so I have more incentive to spend the significant money required to develop faster hardware!
+
 ### **Q.** Does it have a red flashing light to tell me when a USB device is bad?
 
 **A.** No*. It is not possible to determine whether a USB device is good or bad. A bad device may 'act good' for days or weeks before launching an attack. A bad device may also use host profiling to determine whether it is connected to a vulnerable host (your computer) or not (your USG), and alter its behavior accordingly.
