@@ -1,16 +1,24 @@
-This page will attempt to answer all your questions about the USG!
-
 ### **Q.** What operating systems does the USG support?
 
-**A.** The USG will work with any USB-compatible operating system, including Windows, Mac OS, and Linux.
+**A.** The USG will work with any USB-compatible operating system, including Windows, Mac OS, and Linux. Embedded systems with USB host ports are also likely vulnerable to BadUSB, so you should use a USG with them as well!
 
 ### **Q.** What devices does the USG support?
 
-**A.** Right now, the USG supports mass storage (flash drives) and HID mice. Keyboard support is coming soon.
+**A.** Right now, the USG supports mass storage (flash drives) and mice. Keyboard support is coming soon.
 
-### **Q.** If I use a USG, will my computer will never catch a virus again?
+### **Q.** The USG doesn't support my device. What should I do?
 
-**A.** The USG protects you against low-level USB attacks from devices including from flash drives. But it cannot protect you from viruses stored inside the drive's file system as this data is in a higher-level layer, above the USB bus. You should consider hardening your operating system, or use virtualisation to isolate attacks inside a sacrificial virtual machine.
+**A.** Of course the safest course of action is to not use that device! A more realistic suggestion is to use a virtualized operating system that can isolate the untrusted USB device inside a sacrificial virtual machine. [Qubes](http://www.qubes-os.org) is a good choice for those familiar with Linux.
+
+### **Q.** If I use a USG, will my computer never catch a virus again?
+
+**A.** The USG protects you against low-level USB attacks from devices including flash drives. But it cannot protect you from viruses stored inside the drive's file system, as this is a higher software layer above the USB bus. You should consider hardening your operating system, or use virtualization to isolate attacks inside a sacrificial virtual machine. Try [Qubes.](http://www.qubes-os.org)
+
+### **Q.** I have more USB devices that USGs to protect them with. Which devices should I protect first?
+
+You should prioritize devices that frequently move between computers, such as flash drives. The USG can protect your more secure computers from attacks from a bad device. But it can also protect your device from attacks from infected computers. A good idea is to permanently attach a flash drive to your USG, to ensure it is always protected.
+
+USB devices that stay in one place such as mice and keyboards are a lower risk than devices that move around. However the paranoid should protect every device attached to their computer, as any device can persistently store a malware infection across operating system reinstallations.
 
 ### **Q.** Can I use a hub with the USG?
 
