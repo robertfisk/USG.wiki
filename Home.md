@@ -1,5 +1,7 @@
 # Introduction
-For over a decade, USB has been the universal peripheral interface for personal computers. In the past your computer trusted every connected device, and little effort was made to defend against malicious devices. But every USB device is actually a small embedded computer (microprocessor) that runs software you cannot control. So what would happen if malicious software were loaded into a USB device? How much damage could it do?
+For over a decade, USB has been the universal peripheral interface for personal computers. In the past your computer trusted every connected device, and little effort was made to defend against malicious devices.
+
+But every USB device is actually a small embedded computer (microprocessor) that runs software you cannot control. So what would happen if malicious software were loaded into a USB device? How much damage could it do?
 
 # BadUSB
 Any USB device [can be turned bad](https://srlabs.de/badusb/) by loading malicious firmware into its microprocessor, either during the manufacturing process or during daily use. There are three classes of attack a BadUSB device can perform against a host computer.
@@ -21,19 +23,17 @@ This security-by-isolation approach protects primarily against USB driver exploi
 
 And to protect against intended-functionality attacks (type 3), we can add class-specific rules. For example, the mass storage class could encrypt blocks before they reach the USB device, rendering man-in-the-middle attempts futile. Or the human interface device (HID) class might block keystrokes arriving faster than a reasonable human typing speed. This firmware functionality is still under development.
 
-# Project Status
-The USG is currently in beta, so calibrate your expectations accordingly!
+# FAQ
+All your questions about the USG are [answered here.](https://github.com/robertfisk/USG/wiki/FAQ)
 
-## Hardware
-The first generation of USG hardware supports full-speed USB only, i.e. 12Mbps. If it proves sufficiently popular a high-speed 480Mbps version may be developed later.
-
+# Hardware
 Custom hardware is under development, but is not yet in production. If you want to try out the USG, at this point in time you will have to build one yourself. The [DIY Hardware page](https://github.com/robertfisk/USG/wiki/Hardware-(DIY-v0.9)) will show you how to build a USG v0.9.
 
-## Firmware
+# Firmware
 The USG firmware currently supports mass storage devices only. HID support is planned for the near future, in between hardware development efforts.
 
 See here for how to set up a firmware development environment and [install firmware on your USG.](https://github.com/robertfisk/USG/wiki/Firmware-Development-Environment)
 
-## LED Diagnostics
+# LED Diagnostics
 The USG has two LEDs to indicate fault conditions. Find out [what the blinkenlights mean.](https://github.com/robertfisk/USG/wiki/LED-Diagnostics)
 
