@@ -1,6 +1,8 @@
 ### **Q.** What operating systems does the USG support?
 
-**A.** The USG will work with any USB-compatible operating system, including Windows, Mac OS, and Linux. Embedded systems with USB host ports are also likely vulnerable to BadUSB, so you should use a USG with them as well!
+**A.** The USG will work with any USB-compatible operating system, including Windows, Mac OS, and Linux.
+
+Embedded systems with USB host ports are also likely vulnerable to BadUSB, so you should use a USG with them as well!
 
 ### **Q.** What devices does the USG support?
 
@@ -16,9 +18,15 @@
 
 ### **Q.** I have more USB devices that USGs to protect them with. Which devices should I protect first?
 
-You should prioritize devices that frequently move between computers, such as flash drives. The USG can protect your more secure computers from attacks from a bad device. But it can also protect your device from attacks from infected computers. A good idea is to permanently attach a flash drive to your USG, to ensure it is always protected.
+You should prioritize devices that frequently move between computers, such as flash drives.
+
+The USG can protect your more secure computers from attacks from a bad device. But it can also protect your device from attacks from infected computers (see the [next question](https://github.com/robertfisk/USG/wiki/FAQ/#q-can-the-usg-protect-the-firmware-on-my-device-from-a-malicious-host-computer)). A good idea is to permanently attach a flash drive to your USG, to ensure both your device and your computers are always protected.
 
 USB devices that stay in one place such as mice and keyboards are a lower risk than devices that move around. However the paranoid should protect every device attached to their computer, as any device can persistently store a malware infection across operating system reinstallations.
+
+### **Q.** Can the USG protect the firmware on my device from a malicious host computer?
+
+**A.** Yes. The USG uses two microprocessors to create a bi-directional firewall, and only a restricted set of commands are allowed to pass through. So a malicious host cannot alter a USB device's firmware.
 
 ### **Q.** Can I use a hub with the USG?
 
@@ -27,10 +35,6 @@ USB devices that stay in one place such as mice and keyboards are a lower risk t
 So the rule is one USG, one USB device.
 
 Note that you can use hubs on the USG's upstream (computer) side. However this does come with a security risk, as that hub can also be programmed as a BadUSB and attack your computer. Think twice before using a hub, particularly one that has been attached to other computers.
-
-### **Q.** Can the USG protect the firmware on my device from a malicious host computer?
-
-**A.** Yes. The USG uses two microprocessors to create a bi-directional firewall, and only a restricted set of commands are allowed to pass through. So a malicious host cannot alter a USB device's firmware.
 
 ### **Q.** How fast is the USG?
 
