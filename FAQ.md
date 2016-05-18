@@ -1,8 +1,16 @@
 This page will attempt to answer all your questions about the USG!
 
+### **Q.** What operating systems does the USG support?
+
+**A.** The USG will work with any USB-compatible operating system, including Windows, Mac OS, and Linux.
+
 ### **Q.** What devices does the USG support?
 
 **A.** Right now, the USG supports mass storage (flash drives) and HID mice. Keyboard support is coming soon.
+
+### **Q.** If I use a USG, will my computer will never catch a virus again?
+
+**A.** The USG protects you against low-level USB attacks from devices including from flash drives. But it cannot protect you from viruses stored inside the drive's file system as this data is in a higher-level layer, above the USB bus. You should consider hardening your operating system, or use virtualisation to isolate attacks inside a sacrificial virtual machine.
 
 ### **Q.** Can I use a hub with the USG?
 
