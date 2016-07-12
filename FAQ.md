@@ -18,7 +18,7 @@ Embedded systems with USB host ports are also likely vulnerable to BadUSB, so yo
 
 You should consider hardening your operating system, or use virtualization to isolate attacks inside a sacrificial virtual machine. Try [Qubes.](http://www.qubes-os.org)
 
-### **Q.** I have more USB devices that USGs to protect them with. Which devices should I protect first?
+### **Q.** I have more USB devices than USGs to protect them with. Which device should I protect first?
 
 You should prioritize devices that frequently move between computers, such as flash drives.
 
