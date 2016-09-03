@@ -1,22 +1,28 @@
 ### **Q.** What operating systems does the USG support?
 
-**A.** The USG will work with any USB-compatible operating system, including Windows, Mac OS, and Linux.
-
-Embedded systems with USB host ports are also likely vulnerable to BadUSB, so you should use a USG with them as well!
+**A.** The USG will work with any USB-compatible operating system, including Windows, Mac OS, and Linux. Embedded systems with USB host ports are also likely vulnerable to BadUSB, so you should use a USG with them as well!
 
 ### **Q.** What devices does the USG support?
 
-**A.** Right now, the USG supports mass storage (flash drives) and mice. Keyboard support is coming soon.
+**A.** The USG supports mass storage (flash drives), keyboards, and mice. Future firmware revisions may add support for other goodies.
 
 ### **Q.** The USG doesn't support my device. What should I do?
 
 **A.** Of course the safest course of action is to not use that device! A more realistic suggestion is to use a virtualized operating system that can isolate the untrusted USB device inside a sacrificial virtual machine. [Qubes](http://www.qubes-os.org) is a good choice for those familiar with Linux.
 
-### **Q.** If I use a USG, will my computer never catch a virus again?
+### **Q.** If I use a USG, is my computer 100% safe?
 
 **A.** The USG protects you against low-level USB attacks from devices including flash drives. But it cannot protect you from viruses stored inside the drive's file system, as this is a higher software layer above the USB bus.
 
 You should consider hardening your operating system, or use virtualization to isolate attacks inside a sacrificial virtual machine. Try [Qubes.](http://www.qubes-os.org)
+
+### **Q.** Can I use a hub with the USG?
+
+**A.** The USG does not support hubs on it's downstream (device) side, for a very good reason. A malicious USB device can hide a hub inside itself to connect a second function, which can then do unexpected bad things to your computer. See Type 2 (hidden functionality) attacks [in the introduction](https://github.com/robertfisk/USG/wiki#badusb).
+
+So the rule is one USG, one USB device.
+
+Note that you can use hubs on the USG's upstream (computer) side. However this does come with a security risk, as that hub can also be programmed as a BadUSB and attack your computer. Think twice before using a hub, particularly one that has been attached to other computers.
 
 ### **Q.** I have more USB devices than USGs to protect them with. Which device should I protect first?
 
@@ -24,29 +30,23 @@ You should prioritize devices that frequently move between computers, such as fl
 
 The USG can protect your secure computers from attacks from a bad device. But it can also protect your device from attacks from infected computers (see the [next question](https://github.com/robertfisk/USG/wiki/FAQ/#q-can-the-usg-protect-the-firmware-on-my-device-from-a-malicious-host-computer)). A good idea is to permanently attach your USG to a flash drive, to ensure both your device and your computers are always protected.
 
-USB devices that stay in one place such as mice and keyboards are a lower risk than devices that move around. However the paranoid should protect every device attached to their computer, as any device can persistently store a malware infection across operating system reinstallations.
+USB devices that stay in one place such as mice and keyboards are a lower risk than devices that move around. However the paranoid should protect every device attached to their computer, as any programmable device can persist a malware infection across operating system reinstallations.
 
 ### **Q.** Can the USG protect the firmware on my device from a malicious host computer?
 
-**A.** Yes. The USG uses two microprocessors to create a bi-directional firewall, and only a restricted set of commands are allowed to pass through. So a malicious host cannot alter a USB device's firmware.
+**A.** Yes! The USG uses two processors to create a bi-directional firewall, and only a restricted set of commands are allowed to pass through. So a malicious host cannot alter a USB device's firmware.
 
 ### **Q.** Can a malicious device or computer attack the USG?
 
-**A.** Totally! The USG's internal firmware is as vulnerable as any other USB implementation out there. But the key point is that an infection cannot jump across the USG's internal firewall, so the other side of the USG is safe.
+**A.** Totally! The USG's internal firmware is as vulnerable as any other USB device out there. But the key point is that an infection cannot jump across the USG's internal firewall, so the other side of the USG is safe.
 
-The USG firmware also explicitly disables firmware writes on startup, so any infection cannot achieve persistence within the USG. So when you replug your USG to a different computer or to use a different device, you are guaranteed to be starting in a clean state.
-
-### **Q.** Can I use a hub with the USG?
-
-**A.** The USG does not support hubs on it's downstream (device) side, for a very good reason. A malicious USB device can hide a hub inside itself to connect a second function, which can then do unexpected and bad things to your computer. See Type 2 (hidden functionality) attacks [in the introduction](https://github.com/robertfisk/USG/wiki#badusb).
-
-So the rule is one USG, one USB device.
-
-Note that you can use hubs on the USG's upstream (computer) side. However this does come with a security risk, as that hub can also be programmed as a BadUSB and attack your computer. Think twice before using a hub, particularly one that has been attached to other computers.
+Furthermore any infection cannot persist between restarts, because writes to internal flash memory are disabled on startup. So when you reinsert your USG to a different computer or to use a different device, you are starting in a clean state every time.
 
 ### **Q.** How fast is the USG?
 
-**A.** Version 1 of the USG uses 12Mbps hardware, so your mass storage transfers will run at around 1Mbyte per second. If you want to see faster speeds, support the project so I have more incentive to spend the significant money required to develop faster hardware!
+**A.** Version 1 of the USG uses 12Mbps hardware, so your mass storage transfers will run at around 1MByte per second.
+
+Developing high-speed hardware is expensive, so if you want to see faster speeds support the project so I have more incentive to make that investment!
 
 ### **Q.** Does it have a red flashing light to tell me when a USB device is bad?
 
@@ -54,5 +54,5 @@ Note that you can use hubs on the USG's upstream (computer) side. However this d
 
 *Actually yes. The USG does have flashing error LEDs. But they can only tell you that something has gone wrong, due to buggy devices or problems with the USG's firmware. They cannot tell you with any certainty whether a BadUSB attack has been attempted. The good news is that whatever the cause of a fault, the USG will immediately shut down and disconnect itself from your computer before flashing the error LEDs. Read more about the [LED fault codes here.](https://github.com/robertfisk/USG/wiki/LED-Diagnostics)
 
-If you have a device that consistently causes the USG to error out, you you probably don't want to bypass the USG and connect it directly to your computer. That would defeat the purpose of the USG! Try to find another USB device to perform the same function.
+If you have a device that consistently causes the USG to error out, **don't** bypass the USG and connect it directly to your computer. That would defeat the purpose of the USG! Find another USB device to perform the same function.
 
