@@ -13,7 +13,7 @@ Any USB device [can be turned bad](https://srlabs.de/badusb/) by loading malicio
 3. Intended-functionality attacks: This is where a USB device performs only the functions you expect, but still manages to be evil. Perhaps the best example is a mass storage device which maliciously alters its saved data on-the-fly (presented by SR Labs on [page 16 of this presentation](https://srlabs.de/blog/wp-content/uploads/2014/11/SRLabs-BadUSB-Pacsec-v2.pdf)). Like the hidden-functionality attacks above, only legitimate USB commands are used and concerned users have no way of defending themselves. That is, until now.
 
 # The USG is Good, not Bad
-The USG is a firewall for your USB ports. It connects between your computer and your untrusted USB device, isolating the badness with two dedicated microprocessors. One talks to the untrusted device, while the other emulates a safe version of your device to the host computer. These microprocessors exchange data through a simple protocol running over a simple serial interface - SPI. This simple protocol has a much smaller attack surface than your computer's USB software. So even when a BadUSB device attacks one microprocessor, you can be sure that the second microprocessor cannot be compromised and thus your computer is safe.
+The USG is a firewall for your USB ports. It connects between your computer and your untrusted USB device, isolating the badness with two dedicated processors. One talks to the untrusted device, while the other emulates a safe version of your device to the host computer. These microprocessors exchange data through a simple protocol running over a simple serial interface - SPI. This simple protocol has a much smaller attack surface than your computer's USB software. So even when a BadUSB device attacks one microprocessor, you can be sure that the second microprocessor cannot be compromised and thus your computer is safe.
 
 This security-by-isolation approach protects primarily against USB driver exploits (type 1 above). To protect against hidden-functionality attacks (type 2) we can add some rules into our USG firmware to ensure devices don't try to misbehave.
 
@@ -30,7 +30,7 @@ All your questions about the USG are [answered here.](https://github.com/robertf
 Custom hardware is coming soon. If you want to try out the USG, at this point in time you will have to build one yourself. The [DIY Hardware page](https://github.com/robertfisk/USG/wiki/Hardware-(DIY-v0.9)) will show you how to build a USG v0.9.
 
 # Firmware
-The USG currently supports mass storage devices, keyboards, and mice. See here for how to set up a firmware development environment and [install firmware on your USG.](https://github.com/robertfisk/USG/wiki/Firmware-Development-Environment)
+The USG currently supports mass storage devices (flash drives), keyboards, and mice. See here for how to set up a firmware development environment and [install firmware on your USG.](https://github.com/robertfisk/USG/wiki/Firmware-Development-Environment)
 
 # LED Diagnostics
 The USG has two LEDs to indicate fault conditions. Find out [what the blinkenlights mean.](https://github.com/robertfisk/USG/wiki/LED-Diagnostics)
