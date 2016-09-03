@@ -42,6 +42,12 @@ USB devices that stay in one place such as mice and keyboards are a lower risk t
 
 Furthermore any infection cannot persist between restarts, because writes to internal flash memory are disabled on startup. So when you reinsert your USG to a different computer or to use a different device, you are starting in a clean state every time.
 
+### **Q.** If I can't trust USB devices, why should I trust your USG?
+
+**A.** I'm glad you asked! This project was born of a desire to protect users against a class of attack that they currently have no defense for. By day I am an electronic engineer, but for years I have provided technical assistance to practitioners of [Falun Dafa,](http://www.faluninfo.net/) who regularly face computer attacks from [agents of the Chinese Communist Party](http://www.theepochtimes.com/n3/847520-why-the-ccp-keeps-hacking-epoch-times/).
+
+The USG has 'Good' in its name for a reason. I've put a **lot** of time and energy into this project, with the hope that more people can use it to keep themselves safe.
+
 ### **Q.** How fast is the USG?
 
 **A.** Version 1 of the USG uses 12Mbps hardware, so your mass storage transfers will run at around 1MByte per second.
@@ -55,4 +61,3 @@ Developing high-speed hardware is expensive, so if you want to see faster speeds
 *Actually yes. The USG does have flashing error LEDs. But they can only tell you that something has gone wrong, due to buggy devices or problems with the USG's firmware. They cannot tell you with any certainty whether a BadUSB attack has been attempted. The good news is that whatever the cause of a fault, the USG will immediately shut down and disconnect itself from your computer before flashing the error LEDs. Read more about the [LED fault codes here.](https://github.com/robertfisk/USG/wiki/LED-Diagnostics)
 
 If you have a device that consistently causes the USG to error out, **don't** bypass the USG and connect it directly to your computer. That would defeat the purpose of the USG! Find another USB device to perform the same function.
-
