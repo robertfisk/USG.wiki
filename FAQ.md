@@ -1,6 +1,6 @@
 ### **Q.** What operating systems does the USG support?
 
-**A.** The USG will work with any USB-compatible operating system, including Windows, Mac OS, and Linux. Embedded systems with USB host ports are also likely vulnerable to BadUSB, so you should use a USG with them as well!
+**A.** The USG will work with any USB-compatible operating system, including Windows, Mac OS, and Linux. Embedded systems with USB ports are also likely vulnerable to BadUSB, so you should use a USG with them as well!
 
 ### **Q.** What devices does the USG support?
 
@@ -10,11 +10,38 @@
 
 **A.** Of course the safest course of action is to not use that device! A more realistic suggestion is to use a virtualized operating system that can isolate the untrusted USB device inside a sacrificial virtual machine. [Qubes](http://www.qubes-os.org) is a good choice for those familiar with Linux.
 
-### **Q.** If I use a USG, is my computer 100% safe?
+### **Q.** Can the USG protect the firmware on my device from a malicious host computer?
 
-**A.** The USG protects you against low-level USB attacks from devices including flash drives. But it cannot protect you from viruses stored inside the drive's file system, as this is a higher software layer above the USB bus.
+**A.** Yes! The USG uses two processors to create a bi-directional firewall, and only a restricted set of commands are allowed to pass through. So a malicious host cannot alter a USB device's firmware.
 
-You should consider hardening your operating system, or use virtualization to isolate attacks inside a sacrificial virtual machine. Try [Qubes.](http://www.qubes-os.org)
+### **Q.** Can a malicious device or computer attack the USG?
+
+**A.** Totally. The USG's firmware is as vulnerable as any other USB device out there. But the key point is that an infection cannot jump across the USG's internal firewall, so the other side of the USG is safe.
+
+Furthermore any infection cannot persist between restarts, because writes to internal flash memory are disabled on startup. So when you reinsert your USG to a different computer or to use a different device, you are starting in a clean state every time.
+
+### **Q.** How do I know that my USG isn't programmed with malicious firmware?
+
+**A.** Due to the USG's flash memory lockout on startup (see previous question), the only way* to modify the firmware is to open the case and access the programming interface or bootloader button (instructions will be provided in due course). USG hardware will ship with tamper-evident seals on the case, so if the seal is intact you can be reasonably confident that the firmware has not been modified in transit.
+
+The truly paranoid are welcome to build their own firmware from one of the [tagged releases.](https://github.com/robertfisk/USG/tags)
+
+*This protection is ineffective in the presence of a hardware backdoor. As I cannot audit the USG processors' silicon, the flash write lockout is a weaker defense than the USG's isolated firewall design.
+
+### **Q.** If I can't trust USB devices, why should I trust your USG?
+
+**A.** I'm glad you asked! By day I am an electronic engineer, and for years I have provided technical assistance to practitioners of [Falun Dafa,](http://www.faluninfo.net/) who regularly face computer attacks from [agents of the Chinese Communist Party](http://www.theepochtimes.com/n3/847520-why-the-ccp-keeps-hacking-epoch-times/).
+
+The USG has 'Good' in its name for a reason. It is my way of protecting computer users against a class of attack that they currently have no defense for. It is particularly useful for individuals and organizations that face advanced threats including corporate espionage or state sponsored attacks.
+
+I've put a **lot** of time and energy into this project, with the hope that more people can use it to keep themselves safe.
+
+### **Q.** How fast is the USG?
+
+**A.** Version 1 of the USG uses 12Mbps hardware, so your mass storage transfers will run at around 1MByte per second.
+
+Developing high-speed hardware is expensive, so if you want to see faster speeds support the project so I have more incentive to make that investment!
+
 
 ### **Q.** Can I use a hub with the USG?
 
@@ -28,31 +55,15 @@ Note that you can use hubs on the USG's upstream (computer) side. However this d
 
 You should prioritize devices that frequently move between computers, such as flash drives.
 
-The USG can protect your secure computers from attacks from a bad device. But it can also protect your device from attacks from infected computers (see the [next question](https://github.com/robertfisk/USG/wiki/FAQ/#q-can-the-usg-protect-the-firmware-on-my-device-from-a-malicious-host-computer)). A good idea is to permanently attach your USG to a flash drive, to ensure both your device and your computers are always protected.
+The USG can protect your secure computers from attacks from a bad device. It can also protect your device from attacks from infected computers (see the [next question](https://github.com/robertfisk/USG/wiki/FAQ/#q-can-the-usg-protect-the-firmware-on-my-device-from-a-malicious-host-computer)). A good idea is to permanently attach your USG to a flash drive, to ensure both your device and your computers are always protected.
 
 USB devices that stay in one place such as mice and keyboards are a lower risk than devices that move around. However the paranoid should protect every device attached to their computer, as any programmable device can persist a malware infection across operating system reinstallations.
 
-### **Q.** Can the USG protect the firmware on my device from a malicious host computer?
+### **Q.** If I use a USG, is my computer 100% safe?
 
-**A.** Yes! The USG uses two processors to create a bi-directional firewall, and only a restricted set of commands are allowed to pass through. So a malicious host cannot alter a USB device's firmware.
+**A.** The USG protects you against low-level USB attacks from devices including flash drives. But it cannot protect you from viruses stored inside the drive's file system, as this is a higher software layer above the USB bus.
 
-### **Q.** Can a malicious device or computer attack the USG?
-
-**A.** Totally! The USG's internal firmware is as vulnerable as any other USB device out there. But the key point is that an infection cannot jump across the USG's internal firewall, so the other side of the USG is safe.
-
-Furthermore any infection cannot persist between restarts, because writes to internal flash memory are disabled on startup. So when you reinsert your USG to a different computer or to use a different device, you are starting in a clean state every time.
-
-### **Q.** If I can't trust USB devices, why should I trust your USG?
-
-**A.** I'm glad you asked! This project was born of a desire to protect users against a class of attack that they currently have no defense for. By day I am an electronic engineer, but for years I have provided technical assistance to practitioners of [Falun Dafa,](http://www.faluninfo.net/) who regularly face computer attacks from [agents of the Chinese Communist Party](http://www.theepochtimes.com/n3/847520-why-the-ccp-keeps-hacking-epoch-times/).
-
-The USG has 'Good' in its name for a reason. I've put a **lot** of time and energy into this project, with the hope that more people can use it to keep themselves safe.
-
-### **Q.** How fast is the USG?
-
-**A.** Version 1 of the USG uses 12Mbps hardware, so your mass storage transfers will run at around 1MByte per second.
-
-Developing high-speed hardware is expensive, so if you want to see faster speeds support the project so I have more incentive to make that investment!
+You should consider hardening your operating system, or use virtualization to isolate attacks inside a sacrificial virtual machine. Try [Qubes.](http://www.qubes-os.org)
 
 ### **Q.** Does it have a red flashing light to tell me when a USB device is bad?
 
