@@ -29,7 +29,7 @@ The USG isolates malicious USB devices using a high-speed serial bus. Only commo
 And to protect against intended-functionality attacks (type 3), we can add class-specific rules. For example, the mass storage class could encrypt blocks before they reach the USB device, rendering man-in-the-middle attempts futile. Or the human interface device (HID) class might block keystrokes arriving faster than a reasonable human typing speed. This firmware functionality is still under development.
 
 # What hardware can I use with the USG?
-The USG currently supports mass storage devices (flash drives), keyboards, and mice. The USG will not accept hubs on its downstream (device) side [for security reasons](https://github.com/robertfisk/USG/wiki/FAQ#q-can-i-use-a-hub-with-the-usg), so you will need one USG for every device you want to protect.
+The USG currently supports mass storage devices (flash drives), keyboards, and mice. Future firmware revisions may add extra devices and other goodies.
 
 # How do I get a USG?
 Custom hardware is coming soon. If you want to try out the USG, at this point in time you will have to build one yourself. The [DIY Hardware page](https://github.com/robertfisk/USG/wiki/Hardware-(DIY-v0.9)) will show you how to build a USG v0.9.
