@@ -3,7 +3,7 @@ The USG is a firewall for your USB ports. It connects between your computer and 
 
 ![](https://github.com/robertfisk/USG/blob/USG_0.9/Doc_images/USG%20usage%20diagram.png)
 
-## Why do I need a USG?
+## Why should I use a USG?
 Say you just bought yourself a shiny new USB flash drive. You rip it out of the packaging and plug it straight into your computer. Oops, big mistake!
 
 * Do you know who developed your flash drive's firmware? (It's probably not the company name printed on the packaging)
@@ -13,6 +13,11 @@ Say you just bought yourself a shiny new USB flash drive. You rip it out of the 
 If you can't answer 'yes' to all these questions, you should not trust that shiny new flash drive. Plugging it in gives full control of your computer to whoever wrote your drives' firmware.
 
 The USG isolates [BadUSB](https://srlabs.de/badusb/) devices from your computer, while still passing through the data you need. The USG's firmware is fully open and audit-able, so you can trust it. And when you use a USG, you no longer have to trust the opaque firmware of dubious origin running on every device you own.
+
+## You should be using a USG if...
+* You care about the security of your computer, and you connect USB devices to it.
+* You use [Qubes OS](https://www.qubes-os.org) with [Anti Evil Maid](https://www.qubes-os.org/doc/anti-evil-maid/) on an external flash drive.
+* You connect USB devices to embedded systems ([network switches](https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20151204-nexus), [medical equipment](https://www.wired.com/2014/04/hospital-equipment-vulnerable/), [uranium enrichment facilities](http://arstechnica.com/tech-policy/2011/07/how-digital-detectives-deciphered-stuxnet-the-most-menacing-malware-in-history/)...)
 
 ## Get your own USG now
 Order your own USG v1.0 hardware by [**contacting the developer.**](mailto:globotron@fastmail.com) It will ship fully tested and pre-loaded with the latest firmware.
