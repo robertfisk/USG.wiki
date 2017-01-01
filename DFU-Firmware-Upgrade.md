@@ -1,9 +1,9 @@
 You don't need a JTAG programmer if you just want to update the USG's firmware. Here's how to program the USG directly through USB, using the built-in DFU (Device Firmware Upgrade) protocol.
 
-This upgrade process uses a DFU bootloader [built into the USG's microcontrollers](http://www.st.com/content/ccc/resource/technical/document/application_note/b9/9b/16/3a/12/1e/40/0c/CD00167594.pdf/files/CD00167594.pdf/jcr:content/translations/en.CD00167594.pdf) by the manufacturer, [ST Microelectronics](http://www.st.com). There is a remote chance that this bootloader (or the DFU upgrade software) is malicious, so do not perform this firmware upgrade on a sensitive computer.
+_**Security notice:**_ This upgrade process uses a DFU bootloader [built into the USG's microcontrollers](http://www.st.com/content/ccc/resource/technical/document/application_note/b9/9b/16/3a/12/1e/40/0c/CD00167594.pdf/files/CD00167594.pdf/jcr:content/translations/en.CD00167594.pdf) by the manufacturer, [ST Microelectronics](http://www.st.com). There is a remote chance that this bootloader (or the DFU upgrade software) is malicious, so do not perform this firmware upgrade on a sensitive computer.
 
 ## You will need...
-One "USB A male to male" cable. It should look [like this](https://www.jaycar.co.nz/0-5m-usb-2-0-a-male-to-a-male-lead/p/WC7707), with **a plug at both ends**. You can [find them on Ebay](http://www.ebay.com/sch/i.html?_sacat=0&_nkw=usb+a+male+to+male&_frs=1) or your favorite local website. This cable is required to connect the downstream side of the USG directly to your computer. The upstream side connects through the regular USB A-type plug or cable.
+One "USB A male to male" cable. It should look [like this](https://www.jaycar.co.nz/0-5m-usb-2-0-a-male-to-a-male-lead/p/WC7707), with **a plug at both ends**. You can [find them on Ebay](http://www.ebay.com/sch/i.html?_sacat=0&_nkw=usb+a+male+to+male&_frs=1) or your favorite local website. This cable is required to program the downstream half of the USG. The upstream side connects through the regular USB A-type plug or cable.
 
 And one of the following DFU programmers:
 
@@ -17,6 +17,7 @@ Find the firmware you want on the [releases page](https://github.com/robertfisk/
 As a minimal check, verify the firmware's sha1sums against the release notes:
 
 > sha1sum *.bin  
+>  
 > xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  Downstream.bin  
 > yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy  Upstream.bin
 
@@ -24,7 +25,7 @@ Ideally, you should [verify the sha1sums against the git tag](https://git-scm.co
 
 ## Enter DFU mode
 ### DIY v0.9 Hardware
-Change the "BOOT0" solder jumper from low "L" to high "H". To program the Upstream processor, connect the H405 board with the standard USB cable. To program the Downstream processor, use your new male-male USB cable.
+Change the "BOOT0" jumper from low "L" to high "H" (or "0" to "1"). To program the Upstream processor, connect the H405 board with the standard USB cable. To program the Downstream processor, use your new male-male USB cable.
 
 Upstream H405 board:
 
@@ -34,7 +35,7 @@ Downstream H407 board:
 
 (img)
 
-Don't forget to change BOOT0 back to the "L" position when you're done!
+Don't forget to change BOOT0 back to the "L" or "0" position when you're done!
 
 ### v1.0 Hardware
 Open the case with a blunt knife or other flat instrument:
@@ -46,11 +47,28 @@ Hold down the blue "BOOT_USB" button while connecting the USG to your computer, 
 (img)
 
 ## Program the Firmware
-Confirm that you have one DFU device to your computer:
+Confirm that you have one DFU device attached to your computer:
 > sudo dfu-util -l
 
 You should see four internal regions of one device:
-> Found DFU: [0483:df11] ver=2200, devnum=4, cfg=1, intf=0, path="2-1", alt=3, name="@Device Feature/0xFFFF0000/01*004 e", serial="315638533331"  
-> Found DFU: [0483:df11] ver=2200, devnum=4, cfg=1, intf=0, path="2-1", alt=2, name="@OTP Memory /0x1FFF7800/01*512 e,01*016 e", serial="315638533331"  
-> Found DFU: [0483:df11] ver=2200, devnum=4, cfg=1, intf=0, path="2-1", alt=1, name="@Option Bytes  /0x1FFFC000/01*016 e", serial="315638533331"  
+> Found DFU: [0483:df11] ver=2200, devnum=4, cfg=1, intf=0, path="2-1", alt=3, name="@Device Feature/0xFFFF0000/01*004 e", serial="xxxxxxxxxxxxxx"  
+> Found DFU: [0483:df11] ver=2200, devnum=4, cfg=1, intf=0, path="2-1", alt=2, name="@OTP Memory /0x1FFF7800/01*512 e,01*016 e", serial="xxxxxxxxxxxxxx"  
+> Found DFU: [0483:df11] ver=2200, devnum=4, cfg=1, intf=0, path="2-1", alt=1, name="@Option Bytes  /0x1FFFC000/01*016 e", serial="xxxxxxxxxxxxxx"  
 > Found DFU: [0483:df11] ver=2200, devnum=4, cfg=1, intf=0, path="2-1", alt=0, name="@Internal Flash  /0x08000000/04*016Kg,01*064Kg,07*128Kg", serial="xxxxxxxxxxxxxx"
+
+Program the firmware (choose Upstream.bin or Downstream.bin as appropriate):
+> sudo dfu-util -a 0 -s 0x08000000 -D Upstream.bin
+
+...where "-a 0" means alternate region 0 (internal flash), and 0x0800000 is the start address of flash memory. You should see a successful transfer:
+> ...  
+> DFU mode device DFU version 011a  
+> Device returned transfer size 2048  
+> DfuSe interface name: "Internal Flash  "  
+> Downloading to address = 0x08000000, size = 32962  
+> Download	[=========================] 100%        32962 bytes  
+> Download done.  
+> File downloaded successfully
+ 
+Then disconnect the USG, and repeat the operation on the other side. Remember to switch jumpers or press the "BOOT_USB" button as appropriate to enter DFU mode.
+
+When programming DIY v0.9 hardware, don't forget to change BOOT0 back to the "L" or "0" position when you're done!
