@@ -1,17 +1,21 @@
-Although you can order user-friendly custom USG hardware [[mailto:globotron@fastmail.com][directly from the developer]], the USG has been designed to allow anyone to build their own from readily available development boards.
+While you can order user-friendly custom USG hardware [[mailto:globotron@fastmail.com][directly from the developer]], the USG has been designed to allow anyone to build their own from readily available development boards.
 
 ** Build your own USG v0.9
 You will first need the following hardware directly from Olimex, or through Digikey (who usually ships quickly):
 - 1x STM32-H405 with USB device port: [[https://www.olimex.com/Products/ARM/ST/STM32-H405/][Olimex]] or [[http://www.digikey.co.nz/product-search/en/development-boards-kits-programmers/evaluation-boards-embedded-mcu-dsp/2621773?k=h405][Digikey]]
 - 1x STM32-H407 with USB host port: [[https://www.olimex.com/Products/ARM/ST/STM32-H407/][Olimex]] or [[http://www.digikey.co.nz/product-search/en/development-boards-kits-programmers/evaluation-boards-embedded-mcu-dsp/2621773?k=h407][Digikey]]
 
-- 1x OpenOCD-compatible JTAG programmer, recommended: [[https://www.olimex.com/Products/ARM/JTAG/ARM-USB-TINY/][Olimex ARM-USB-TINY-H]], or via [[http://www.digikey.co.nz/product-search/en/development-boards-kits-programmers/programmers-emulators-and-debuggers/2622818?k=arm-usb-tiny][Digikey]]
-
-You will also need the following:
+Other hardware:
 - 1x 0.1uF through-hole capacitor, ceramic or monolithic type
 - 20cm of 1mm diameter tinned copper wire
 - Wire cutters
 - Soldering iron, solder, and some soldering experience
+
+For firmware development work:
+- 1x OpenOCD-compatible JTAG programmer, recommended: [[https://www.olimex.com/Products/ARM/JTAG/ARM-USB-TINY-H/][Olimex ARM-USB-TINY-H]], or via [[http://www.digikey.co.nz/products/en/development-boards-kits-programmers/programmers-emulators-and-debuggers/799?k=arm-usb-tiny-h][Digikey]]
+
+If you don't want to develop firmware and only want to use the latest firmware image, you will need:
+- 1x USB A male-to-male cable. Check the [[https://github.com/robertfisk/USG/wiki/DFU-Firmware-Upgrade][DFU Firmware Upgrade]] page for more details.
 
 *** Connections
 Your goal is to connect +5V, Gnd, and the SPI1 port of your two Olimex development boards together. 
