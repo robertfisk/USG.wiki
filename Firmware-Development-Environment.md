@@ -1,5 +1,4 @@
-## Introduction
-This page describes the steps required to set up a full firmware development environment with JTAG programming and debugging. For those just looking to load firmware on their USG, the embedded microprocessors from ST also support bootloading firmware over USB or TTL-serial. However I have not yet investigated or tested these options. So before I get around to it, interested readers are referred to the BOOT0 jumper on the Olimex development boards, and the web search term "STM32 bootloader".
+This page will help you install and configure a development environment for the USG's firmware. By now you should have a [JTAG connection](https://github.com/robertfisk/USG/wiki/JTAG-Connection) ready.
 
 Note: The instructions below are written with minimal testing. I may have forgotten something!
 
