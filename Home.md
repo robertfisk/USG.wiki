@@ -14,6 +14,11 @@ If you can't answer 'yes' to all these questions, you should not trust that shin
 
 The USG isolates [BadUSB](https://srlabs.de/badusb/) devices from your computer, while still passing through the data you need. The USG's firmware is fully open and audit-able, so you can trust it. And when you use a USG, you no longer have to trust the opaque firmware of dubious origin running on every device you own.
 
+## Antivirus will not save you!
+Antivirus scanners cannot detect BadUSB devices because there is no virus to detect. Malicious USB commands bypass file-based antivirus scanners and reach directly into your USB driver stack.
+
+You can protect yourself from BadUSB by using virtualised operating systems such as [Qubes](https://www.qubes-os.org). The USG is the only plug-and-play BadUSB protection that does not require you to switch operating systems. It can even protect your legacy and embedded systems running out-of-date software.
+
 ## You should be using a USG if...
 * You care about the security of your computer, and you connect USB devices to it.
 * You use [Qubes OS](https://www.qubes-os.org) with [Anti Evil Maid](https://www.qubes-os.org/doc/anti-evil-maid/) on an external flash drive.
