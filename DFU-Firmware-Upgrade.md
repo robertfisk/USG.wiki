@@ -1,4 +1,4 @@
-You don't need a JTAG programmer if you just want to update the USG's firmware. Here's how to program the USG directly through USB, using the built-in DFU (Device Firmware Upgrade) protocol.
+Here's how to install new firmware on a USG without using a JTAG adapter, using the built-in DFU (Device Firmware Upgrade) protocol.
 
 _**Security notice:**_ This upgrade process uses a DFU bootloader [built into the USG's microcontrollers](http://www.st.com/content/ccc/resource/technical/document/application_note/b9/9b/16/3a/12/1e/40/0c/CD00167594.pdf/files/CD00167594.pdf/jcr:content/translations/en.CD00167594.pdf) by the manufacturer, [ST Microelectronics](http://www.st.com). There is a remote chance that this bootloader (or the DFU upgrade software) is malicious, so do not perform this firmware upgrade on a sensitive computer.
 
@@ -24,27 +24,29 @@ As a minimal check, verify the firmware's sha1sums against the release notes:
 Ideally, you should [verify the sha1sums against the git tag](https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work#Verifying-Tags) signed by [the developer's PGP key](https://sks-keyservers.net/pks/lookup?op=vindex&search=0xDEB95AC015ADAEBA)!
 
 ## Enter DFU mode
-### DIY v0.9 Hardware
+**DIY v0.9 Hardware**
+
 Change the "BOOT0" jumper from low "L" to high "H" (or "0" to "1"). To program the Upstream processor, connect the H405 board with the standard USB cable. To program the Downstream processor, use your new male-male USB cable.
 
 Upstream H405 board:
 
-(img)
+![](https://github.com/robertfisk/USG/blob/USG_0.9/Doc_images/USG%200.9%20DFU%20Upstream.jpg)
 
 Downstream H407 board:
 
-(img)
+![](https://github.com/robertfisk/USG/blob/USG_0.9/Doc_images/USG%200.9%20DFU%20Downstream.jpg)
 
 Don't forget to change BOOT0 back to the "L" or "0" position when you're done!
 
-### v1.0 Hardware
+**v1.0 Hardware**
+
 Open the case with a blunt knife or other flat instrument:
 
-(img)
+![](https://github.com/robertfisk/USG/blob/USG_0.9/Doc_images/USG%201.0%20open%20case.jpg)
 
 Hold down the blue "BOOT_USB" button while connecting the USG to your computer, then release the button. To program the Upstream processor, connect the USG directly. To program the Downstream processor, use your new male-male USB cable.
 
-(img)
+![](https://github.com/robertfisk/USG/blob/USG_0.9/Doc_images/USG%201.0%20DFU.jpg)
 
 ## Program the Firmware
 Confirm that you have one DFU device attached to your computer:
