@@ -2,6 +2,8 @@ Here's how to install new firmware on a USG without using a JTAG adapter, using 
 
 _**Security notice:**_ This upgrade process uses a DFU bootloader [built into the USG's microcontrollers](http://www.st.com/content/ccc/resource/technical/document/application_note/b9/9b/16/3a/12/1e/40/0c/CD00167594.pdf/files/CD00167594.pdf/jcr:content/translations/en.CD00167594.pdf) by the manufacturer, [ST Microelectronics](http://www.st.com). There is a remote chance that this bootloader (or the DFU upgrade software) is malicious, so do not perform this firmware upgrade on a sensitive computer.
 
+However, do run this upgrade on a _clean_ computer. You don't want any nasties sneaking into your USG!
+
 ## You will need...
 One "USB A male to male" cable. It should look [like this](https://www.jaycar.co.nz/0-5m-usb-2-0-a-male-to-a-male-lead/p/WC7707), with **a plug at both ends**. You can [find them on Ebay](http://www.ebay.com/sch/i.html?_sacat=0&_nkw=usb+a+male+to+male&_frs=1) or your favorite local website. This cable is required to program the downstream half of the USG. The upstream side connects through the regular USB A-type plug or cable.
 
