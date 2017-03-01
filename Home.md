@@ -31,6 +31,13 @@ You can also [build your own USG v0.9](https://github.com/robertfisk/USG/wiki/Ha
 
 ![](https://github.com/robertfisk/USG/blob/USG_0.9/Doc_images/USG.jpg)
 
+## Made in New Zealand
+As the primary (currently the only!) developer of the USG, my reputation hinges on the integrity of this project. This includes the integrity of the hardware I am offering for sale.
+
+This is why I will never outsource the manufacture of USG hardware to another country. The USG is assembled in New Zealand under my direct supervision, and the firmware is programmed from a secure device by yours truly. USG devices delivered by post have tamper-evident seals placed around the case, so any attempt to reprogram the firmware is visible.
+
+As the USG firmware is open source, you do not need to trust the pre-loaded firmware. The truly paranoid are welcome to build their own firmware from one of the [tagged releases.](https://github.com/robertfisk/USG/tags)
+
 ## More Info
 
 [**Technical Details for the Curious**](https://github.com/robertfisk/USG/wiki/Technical-Details-for-the-Curious)
