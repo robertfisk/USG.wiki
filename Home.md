@@ -15,9 +15,9 @@ If you can't answer 'yes' to all these questions, you should not trust that shin
 The USG isolates [BadUSB](https://srlabs.de/badusb/) devices from your computer, while still passing through the data you need. The USG's firmware is fully open and auditable, so you can trust it. And when you use a USG, you no longer have to trust the opaque firmware of dubious origin running on every USB device you own.
 
 ## Antivirus will not save you
-Antivirus scanners cannot detect BadUSB because there is no virus to detect. Malicious USB commands reach directly into your USB driver stack, bypassing file-based scanners.
+Antivirus scanners cannot detect BadUSB because there is no virus to detect. Malicious USB commands reach directly into your USB driver stack, exploiting your computer before file-based scanners realise anything happened.
 
-You can protect yourself from BadUSB by using virtualised operating systems such as [Qubes](https://www.qubes-os.org). The USG is the only plug-and-play BadUSB protection that does not require you to switch operating systems. It can even protect your legacy and embedded systems running out-of-date software.
+You can protect yourself from BadUSB by using virtualised operating systems such as [Qubes](https://www.qubes-os.org). But the USG is the only plug-and-play BadUSB protection that does not require you to switch operating systems. It can even protect your legacy and embedded systems running out-of-date software.
 
 ## You should be using a USG if...
 * You care about the security of your computer, and you connect USB devices to it.
@@ -25,7 +25,7 @@ You can protect yourself from BadUSB by using virtualised operating systems such
 * You connect USB devices to embedded systems ([network switches](https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20151204-nexus), [medical equipment](https://www.wired.com/2014/04/hospital-equipment-vulnerable/), [uranium enrichment facilities...](http://arstechnica.com/tech-policy/2011/07/how-digital-detectives-deciphered-stuxnet-the-most-menacing-malware-in-history/))
 
 ## Get your own USG now
-Order your own USG v1.0 hardware by [**contacting the developer.**](mailto:globotron@fastmail.com) It will ship fully tested and pre-loaded with the latest firmware.
+Order your own USG v1.0 hardware by [**contacting the developer.**](mailto:globotron@fastmail.com?subject=USG%20v1.0%20order) Pricing is NZ$80 each (approx US$60) plus shipping to your country of choice. Each device will ship fully tested and pre-loaded with the latest firmware.
 
 You can also [build your own USG v0.9](https://github.com/robertfisk/USG/wiki/Hardware-(DIY-v0.9)) from off-the-shelf development boards. Some assembly required.
 
@@ -70,7 +70,7 @@ Note that you can use hubs on the USG's upstream (computer) side. However this d
 
 ### **Q.** I have more USB devices than USGs to protect them with. Which device should I protect first?
 
-You should prioritize devices that frequently move between computers, such as flash drives.
+**A.** You should prioritize devices that frequently move between computers, such as flash drives.
 
 The USG can protect your secure computers from attacks from a bad device. It can also protect your device from attacks from infected computers (see the [next question](https://github.com/robertfisk/USG/wiki/FAQ/#q-can-the-usg-protect-the-firmware-on-my-device-from-a-malicious-host-computer)). A good idea is to permanently attach your USG to a flash drive, to ensure both your device and your computers are always protected.
 
@@ -88,7 +88,7 @@ Furthermore any infection cannot persist between restarts, because writes to int
 
 ### **Q.** How do I know that my USG isn't programmed with malicious firmware?
 
-**A.** Due to the USG's flash memory lockout on startup (see previous question), the only way to modify the firmware* is to open the case and access the programming interface or bootloader button (instructions will be provided in due course). USG hardware will ship with tamper-evident seals on the case, so if the seal is intact you can be reasonably confident that the firmware has not been modified in transit.
+**A.** Due to the USG's flash memory lockout on startup (see previous question), the only* way to modify the firmware is to open the case and access the programming interface or bootloader button (instructions will be provided in due course). USG hardware will ship with tamper-evident seals on the case, so if the seal is intact you can be reasonably confident that the firmware has not been modified in transit.
 
 The truly paranoid are welcome to build their own firmware from one of the [tagged releases.](https://github.com/robertfisk/USG/tags)
 
