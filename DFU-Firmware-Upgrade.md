@@ -25,22 +25,26 @@ As a minimal check, verify the firmware's sha1sums against the release notes:
 
 Ideally, you should [verify the sha1sums against the git tag](https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work#Verifying-Tags) signed by [the developer's PGP key](https://sks-keyservers.net/pks/lookup?op=vindex&search=0xDEB95AC015ADAEBA)!
 
-## Enter DFU mode
-**DIY v0.9 Hardware**
+## Enter DFU mode - DIY v0.9 Hardware
 
-Change the "BOOT0" jumper from low "L" to high "H" (or "0" to "1"). To program the Upstream processor, connect the H405 board with the standard USB cable. To program the Downstream processor, use your new male-male USB cable.
-
-Upstream H405 board:
+#### Upstream H405 board:
+Change the "BOOT0" jumper from low "L" to high "H" with a soldering iron. Connect the H405 board to your computer with the regular USB cable.
 
 ![](https://github.com/robertfisk/USG/blob/USG_0.9/Doc_images/USG%200.9%20DFU%20Upstream.jpg)
 
-Downstream H407 board:
+#### Downstream H407 board:
+
+Change the "BOOT0" jumper from "0" to "1". Connect the H407 to your computer with your new male-male USB cable. 
+
+**However** this will not supply power to the board, so *also* connect the Upstream board with the regular USB cable to provide 5V power.
+
+**However (however)** if Upstream (the H405) is still in DFU mode (BOOT0 set to "H") you now have two DFU devices and much confusion about which one you should be programming. So either change Upstream's BOOT0 back to "L", or provide power through a 5V cellphone charger instead of your computer.
 
 ![](https://github.com/robertfisk/USG/blob/USG_0.9/Doc_images/USG%200.9%20DFU%20Downstream.jpg)
 
 Don't forget to change BOOT0 back to the "L" or "0" position when you're done!
 
-**v1.0 Hardware**
+## Enter DFU mode - v1.0 Hardware
 
 Open the case with a blunt knife or other flat instrument:
 
