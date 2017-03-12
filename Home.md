@@ -34,7 +34,7 @@ You can also [build your own USG v0.9](https://github.com/robertfisk/USG/wiki/Ha
 ## Made in New Zealand
 As the primary (currently the only!) developer of the USG, my reputation hinges on the integrity of this project. This includes the integrity of the hardware I am offering for sale.
 
-This is why I will never outsource the manufacture of USG hardware to another country. The USG is assembled in New Zealand under my direct supervision, and the firmware is programmed from a secure device by yours truly. USG devices delivered by post have tamper-evident seals placed around the case, so any attempt to reprogram the firmware is visible.
+This is why I will never outsource the manufacture of USG hardware to another country. The USG is assembled in New Zealand under my direct supervision, and the firmware is programmed from a secure device by yours truly.
 
 As the USG firmware is open source, you do not need to trust the pre-loaded firmware. The truly paranoid are welcome to build their own firmware from one of the [tagged releases.](https://github.com/robertfisk/USG/tags)
 
@@ -55,6 +55,12 @@ As the USG firmware is open source, you do not need to trust the pre-loaded firm
 ### **Q.** The USG doesn't support my device. What should I do?
 
 **A.** Of course the safest course of action is to not use that device! A more realistic suggestion is to use a virtualized operating system that isolates the untrusted USB device inside a sacrificial virtual machine. [Qubes](http://www.qubes-os.org) is a good choice for those familiar with Linux.
+
+### **Q.** How fast is the USG?
+
+**A.** Version 1 of the USG uses 12Mbps hardware, so your mass storage transfers will run at around 1MByte per second.
+
+Developing high-speed hardware is expensive. If you want to see faster speeds support the project so I have more incentive to make that investment!
 
 ### **Q.** What operating systems does the USG support?
 
@@ -86,13 +92,9 @@ USB devices that stay in one place such as mice and keyboards are a lower risk t
 
 Furthermore any infection cannot persist between restarts, because writes to internal flash memory are disabled on startup. So when you reinsert your USG to a different computer or to use a different device, you are starting from a clean state every time.
 
-### **Q.** How do I know that my USG isn't programmed with malicious firmware?
+### **Q.** What if a malicious entity intercepts my parcel and programs bad firmware into my USG?
 
-**A.** Due to the USG's flash memory lockout on startup (see previous question), the only* way to modify the firmware is to open the case and access the programming interface or bootloader button (instructions will be provided in due course). USG hardware will ship with tamper-evident seals on the case, so if the seal is intact you can be reasonably confident that the firmware has not been modified in transit.
-
-The truly paranoid are welcome to build their own firmware from one of the [tagged releases.](https://github.com/robertfisk/USG/tags)
-
-*This write protection could be bypassed by a hardware backdoor. As I cannot audit the USG processors' silicon, this flash write protection is a weaker defense than the USG's isolated firewall design.
+**A.** You can load your own firmware into the USG before you use it. See the [DFU Firmware Upgrade](https://github.com/robertfisk/USG/wiki/DFU-Firmware-Upgrade) page for details. The truly paranoid are welcome to build their own firmware from one of the [tagged releases.](https://github.com/robertfisk/USG/tags)
 
 ### **Q.** If I can't trust USB devices, why should I trust your USG?
 
@@ -101,12 +103,6 @@ The truly paranoid are welcome to build their own firmware from one of the [tagg
 The USG has 'Good' in its name for a reason. It is my way of protecting computer users against a class of attack that they currently have no defense for. It is particularly useful for individuals and organizations that face advanced threats including corporate espionage or state sponsored attacks.
 
 I've put a **lot** of time and energy into this project, with the hope that more people can use it to keep themselves safe.
-
-### **Q.** How fast is the USG?
-
-**A.** Version 1 of the USG uses 12Mbps hardware, so your mass storage transfers will run at around 1MByte per second.
-
-Developing high-speed hardware is expensive, so if you want to see faster speeds support the project so I have more incentive to make that investment!
 
 ### **Q.** If I use a USG, is my computer 100% safe?
 
