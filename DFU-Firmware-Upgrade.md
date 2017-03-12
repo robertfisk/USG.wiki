@@ -14,16 +14,18 @@ And one of the following DFU programmers:
 2. [ST's DfuSe programmer](http://www.st.com/content/st_com/en/products/development-tools/software-development-tools/stm32-software-development-tools/stm32-programmers/stsw-stm32080.html). This is a Windows-only application, and free registration is required to download. I have not tested this option!
 
 ## Download and Verify Firmware
-Find the firmware you want on the [releases page](https://github.com/robertfisk/USG/releases). Make sure you choose the correct release for your hardware (v0.9 or v1.0), and download the "Upstream.bin" and "Downstream.bin" files.
+Find the firmware you want on the [releases page](https://github.com/robertfisk/USG/releases). Make sure you choose the correct release for your hardware: v0.9 or v1.0. Download the two .bin files (upstream and downstream) attached to the release.
 
-As a minimal check, verify the firmware's sha1sums against the release notes:
+As a minimal check, verify the firmware's sha256sums against the release notes:
 
-> sha1sum *.bin  
+> sha256sum *.bin  
 >  
-> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  Downstream.bin  
-> yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy  Upstream.bin
+> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  Downstream_X.XrXX.bin
+> yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy  Upstream_X.XrXX.bin
 
-Ideally, you should [verify the sha1sums against the git tag](https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work#Verifying-Tags) signed by [the developer's PGP key](https://sks-keyservers.net/pks/lookup?op=vindex&search=0xDEB95AC015ADAEBA)!
+...where the filenames "X.XrXX" contain the hardware revision and release number.
+
+Ideally, you should [verify the sha256sums against the git tag](https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work#Verifying-Tags) signed by [the developer's PGP key](https://sks-keyservers.net/pks/lookup?op=vindex&search=0xDEB95AC015ADAEBA)!
 
 ## Enter DFU mode - DIY v0.9 Hardware
 
@@ -64,8 +66,8 @@ You should see four internal regions of one device:
 > Found DFU: [0483:df11] ver=2200, devnum=4, cfg=1, intf=0, path="2-1", alt=1, name="@Option Bytes  /0x1FFFC000/01*016 e", serial="xxxxxxxxxxxxxx"  
 > Found DFU: [0483:df11] ver=2200, devnum=4, cfg=1, intf=0, path="2-1", alt=0, name="@Internal Flash  /0x08000000/04*016Kg,01*064Kg,07*128Kg", serial="xxxxxxxxxxxxxx"
 
-Program the firmware (choose Upstream.bin or Downstream.bin as appropriate):
-> sudo dfu-util -a 0 -s 0x08000000 -D Upstream.bin
+Program the firmware (choose Upstream_X.XrXX.bin or Downstream_X.XrXX.bin as appropriate):
+> sudo dfu-util -a 0 -s 0x08000000 -D Upstream_X.XrXX.bin
 
 ...where "-a 0" means alternate region 0 (internal flash), and 0x0800000 is the start address of flash memory. You should see a successful transfer:
 > ...  
