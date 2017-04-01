@@ -38,6 +38,12 @@ This is why I will never outsource the manufacture of USG hardware to another co
 
 As the USG firmware is open source, you do not need to trust the pre-loaded firmware. The truly paranoid are welcome to build their own firmware from one of the [tagged releases.](https://github.com/robertfisk/USG/tags)
 
+## Supported Devices
+The USG's firmware supports the following devices, at USB 1 speeds (12Mbps).
+* Mass Storage - Flash drives and hard drives, 512byte sectors and 2TB max
+* Mice - 4 buttons with scroll wheel
+* Keyboards - 101 keys
+
 ## More Info
 
 [**Technical Details for the Curious**](https://github.com/robertfisk/USG/wiki/Technical-Details-for-the-Curious)
