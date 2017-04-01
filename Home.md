@@ -25,7 +25,7 @@ You can protect yourself from BadUSB by using virtualised operating systems such
 * You connect USB devices to embedded systems ([network switches](https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20151204-nexus), [medical equipment](https://www.wired.com/2014/04/hospital-equipment-vulnerable/), [uranium enrichment facilities...](http://arstechnica.com/tech-policy/2011/07/how-digital-detectives-deciphered-stuxnet-the-most-menacing-malware-in-history/))
 
 ## Get your own USG
-The USG v1.0 is currently **sold out.** Check back later for details on how to order. You can direct any inquiries to [**the developer.**](mailto:globotron@fastmail.com?subject=USG%20v1.0%20query) 
+The USG v1.0 is currently **sold out.** Check back later for details on how to order or [leave your email address](https://github.com/robertfisk/USG/issues/5). You can direct any inquiries to [**the developer.**](mailto:globotron@fastmail.com?subject=USG%20v1.0%20query) 
 
 You can also [build your own USG v0.9](https://github.com/robertfisk/USG/wiki/Hardware-(DIY-v0.9)) from off-the-shelf development boards. Some assembly required.
 
