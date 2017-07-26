@@ -84,7 +84,7 @@ Note that you can use hubs on the USG's upstream (computer) side. However this d
 
 **A.** You should prioritize devices that frequently move between computers, such as flash drives.
 
-The USG can protect your secure computers from attacks from a bad device. It can also protect your device from attacks from infected computers (see the [next question](https://github.com/robertfisk/USG/wiki/FAQ/#q-can-the-usg-protect-the-firmware-on-my-device-from-a-malicious-host-computer)). A good idea is to permanently attach your USG to a flash drive, to ensure both your device and your computers are always protected.
+The USG can protect your secure computers from attacks from a bad device. It can also protect your device from attacks from infected computers (see [this question](https://github.com/robertfisk/USG/wiki/FAQ/#q-can-the-usg-protect-the-firmware-on-my-device-from-a-malicious-host-computer)). A good idea is to permanently attach your USG to a flash drive, to ensure both your device and your computers are always protected.
 
 USB devices that stay in one place such as mice and keyboards are a lower risk than devices that move around. However the paranoid should protect every device attached to their computer, as any programmable device can persist a malware infection across operating system reinstallations.
 
@@ -93,6 +93,10 @@ USB devices that stay in one place such as mice and keyboards are a lower risk t
 **A.** The USG was not designed to resist physical overvoltage attacks because they are obvious and easily contained. The information in your computer is more valuable than your computer itself, and the USG defends you against attacks that compromise your information.
 
 But having said that, the USG will provide some protection. The voltage surge will pass through and damage two microprocessors and two ESD surge suppressors before it reaches your computer. The USG's circuits will be destroyed, but the voltage surge will probably be reduced to a safe level at your computer's port. If anyone does perform this test, you are welcome to tell me the result!
+
+### **Q.** I'm super paranoid. Can I disable support for some types of USB device?
+
+**A.** Yes you certainly can. This configuration currently needs to be done at firmware compile time. You can even make the USG a read-only storage device. See the instructions for setting [firmware build options.](https://github.com/robertfisk/USG/wiki/Firmware-Build-Options)
 
 ### **Q.** Can the USG protect the firmware on my device from a malicious host computer?
 
