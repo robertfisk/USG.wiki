@@ -26,11 +26,12 @@ This option will cause the USG to block any attempt to write to mass storage dev
 #define CONFIG_MASS_STORAGE_WRITES_PERMITTED
 ```
 
-### HID Bot Detection (experimental)
+### HID Bot Detection
+**(Experimental)**
 This option is a defense against [type 3 bad USB attacks](https://github.com/robertfisk/USG/wiki/Technical-Details-for-the-Curious#type-3-attacks-evil-functionality-in-plain-sight). It measures the randomness of inputs arriving from human input devices to determine whether the user is a genuine human or a bot.
 
 ```
 #define CONFIG_KEYBOARD_BOT_DETECT_ENABLED
 ```
 
-Currently only keyboards are supported, mice bot detection is coming soon. Insufficient randomness from the attached HID device will cause a temporary input lock, and a red LED double-flash every second. Further insufficiently random inputs will cause a permanent input lock.
+Insufficient randomness from the attached HID device will cause a temporary input lock, and a red LED double-flash every second. Further insufficiently random inputs will cause a permanent input lock. Currently only keyboards are supported, mouse bot detection is coming soon. 
