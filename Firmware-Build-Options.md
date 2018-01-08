@@ -32,6 +32,9 @@ This option is a defense against [type 3 bad USB attacks](https://github.com/rob
 
 ```
 #define CONFIG_KEYBOARD_BOT_DETECT_ENABLED
+#define CONFIG_MOUSE_BOT_DETECT_ENABLED
 ```
 
-Insufficient randomness from the attached HID device will cause a temporary input lock, and a red LED double-flash every second. Further insufficiently random inputs will cause a permanent input lock. Currently only keyboards are supported, mouse bot detection is coming soon. 
+Insufficient randomness from the attached HID device will cause a temporary input lock, and a red LED double-flash every second. Further insufficiently random inputs will cause a permanent input lock.
+
+This feature is still at the experimental stage, so please [open a new issue](https://github.com/robertfisk/USG/issues) if bot detection doesn't work for you.
