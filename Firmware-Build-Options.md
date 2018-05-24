@@ -19,8 +19,8 @@ Comment out any devices you don't want to support.
 #define CONFIG_MOUSE_ENABLED
 ```
 
-### Read-only Mode
-This option will cause the USG to block any attempt to write to mass storage devices.
+### Read-Only Mode
+Comment out this option if you want to disable writes to mass storage devices.
 
 ```
 #define CONFIG_MASS_STORAGE_WRITES_PERMITTED
