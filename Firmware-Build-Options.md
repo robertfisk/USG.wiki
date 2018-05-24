@@ -27,14 +27,11 @@ This option will cause the USG to block any attempt to write to mass storage dev
 ```
 
 ### HID Bot Detection
-**(Experimental)**
-This option is a defense against [type 3 bad USB attacks](https://github.com/robertfisk/USG/wiki/Technical-Details-for-the-Curious#type-3-attacks-evil-functionality-in-plain-sight). It measures the randomness of inputs arriving from human input devices to determine whether the user is a genuine human or a bot.
+This option is a defense against [type 3 bad USB attacks](https://github.com/robertfisk/USG/wiki/Technical-Details-for-the-Curious#type-3-attacks-evil-functionality-in-plain-sight). It measures the randomness of inputs arriving from keyboards and mice to determine whether the user is a genuine human or a bot.
 
 ```
 #define CONFIG_KEYBOARD_BOT_DETECT_ENABLED
 #define CONFIG_MOUSE_BOT_DETECT_ENABLED
 ```
 
-Insufficient randomness from the attached HID device will cause a temporary input lock, and a red LED double-flash every second. Further insufficiently random inputs will cause a permanent input lock.
-
-This feature is still at the experimental stage, so please [open a new issue](https://github.com/robertfisk/USG/issues) if bot detection doesn't work for you.
+The bot detection algorithms can be tuned by adjusting KEYBOARD_BOTDETECT_ and MOUSE_BOTDETECT_ parameters if required.
