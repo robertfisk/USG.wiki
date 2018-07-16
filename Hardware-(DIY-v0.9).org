@@ -1,4 +1,4 @@
-While you can order user-friendly custom USG hardware [[mailto:globotron@fastmail.com][directly from the developer]], the USG has been designed to allow anyone to build their own from readily available development boards.
+While you can order pre-built USG hardware [[https://globotron.nz][from the online store]], the USG has been designed to allow anyone to build their own from readily available development boards.
 
 ** Build your own USG v0.9
 You will first need the following hardware directly from Olimex, or through Digikey (who usually ships quickly):
