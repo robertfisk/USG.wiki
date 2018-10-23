@@ -23,3 +23,41 @@ Type 3 attacks are where the attached device abuses its position of trust even w
 **_How the USG protects you:_** USG firmware version r04 includes an HID 'bot detect' feature that monitors attached keyboards and mice for malicious input. If the input looks too much like a bot (insufficiently random) then the USG will temporarily lock for 4 seconds and you will see a red LED double-flash every second. Repeated bot detection will cause a permanent lock.
 
 Protection against a type 3 malicious flash drive can be achieved by encrypting the user's data on-the-fly before it reaches the flash drive. This feature may be added to a future version of the USG's firmware.
+
+## FAQ
+
+### Which version of USB is used?
+
+USB version 1
+
+### Can a USB2 / USB3 flash drive be used with this (at USB 1.0 speeds)?
+
+Every device I tested has worked, although I did receive reports of one USB3 flash drive and one USB3 motherboard that didn't. So I estimate that 95% of USB3 devices are compatible.
+
+### How exactly does the "firewall" protects against malware like BadUSB?
+
+The firewall operates on a limited whitelist of known-safe commands.
+This eliminates all the techniques malicious USB firmware could use to
+exploit your operating system - buffer overflows, malformed device
+descriptors, packets out of sequence, etc. This interface is vastly
+simpler than USB, and therefore checking for unexpected input is
+actually possible. Each packet received on the SPI interface needs to
+pass a series of checks based on the firewall's current state, expected
+command and reply sequence, and expected packet length. Any mismatch on
+the received data will trigger the various FREAKOUT macros, which
+immediately halt all traffic and flash an error LED.
+
+One place to start would be reading the firewall's
+header files defining commands and packet structure below. Each packet
+contains a command class (interface commands, mass storage commands,
+etc) and a command (read, write, etc). The downstream side has identical
+corresponding definitions:
+
+* [SPI packet defines](https://github.com/robertfisk/USG/blob/USG_1.0/Upstream/Inc/upstream_spi.h)
+* [command class & command defines](https://github.com/robertfisk/USG/blob/USG_1.0/Upstream/Inc/upstream_interface_def.h)
+
+### Since the firmware is writable, is there not a danger that the USG device itself might become infected by malware (just like any other USB device)?
+
+The firmware is stored in writable memory. And yes either side of the firewall could be exploited. However this is actually expected behavior, as the internal isolation barrier prevents an infection from propagating to the other side.
+
+To prevent malware persistence, when the USG starts up it uses a hardware write-lock feature to disable writes to flash memory effective until the next restart. Theoretically this prevents exploited USB code from persisting between restarts, although the hardware write lock may be bypassable with an unknown exploit. Therefore I consider the write-lock feature slightly less reliable than the firewall's primary feature of isolation between upstream and downstream.
