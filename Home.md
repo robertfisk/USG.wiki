@@ -24,33 +24,32 @@ You can protect yourself from BadUSB by using virtualised operating systems such
 * You use [Qubes OS](https://www.qubes-os.org) with [Anti Evil Maid](https://www.qubes-os.org/doc/anti-evil-maid/) on an external flash drive.
 * You connect USB devices to embedded systems ([network switches](https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20151204-nexus), [medical equipment](https://www.wired.com/2014/04/hospital-equipment-vulnerable/), [uranium enrichment facilities...](http://arstechnica.com/tech-policy/2011/07/how-digital-detectives-deciphered-stuxnet-the-most-menacing-malware-in-history/))
 
-## Get your own USG
-The USG v1.0 is available now from the [**online store.**](https://globotron.nz/)
-
-You can also [build your own USG v0.9](https://github.com/robertfisk/USG/wiki/Hardware-(DIY-v0.9)) from off-the-shelf development boards. Some assembly required.
-
-![](https://github.com/robertfisk/USG/blob/USG_0.9/Doc_images/USG.jpg)
-
-## Made in New Zealand
-The USG is designed and assembled in New Zealand by a specialist in electronics, firmware, and secure technologies. To protect the integrity of this project the USG is manufactured locally, and production will never be outsourced to another country.
-
-As the USG firmware is open source, you do not need to trust the pre-loaded firmware. The truly paranoid are welcome to build their own firmware from one of the [tagged releases.](https://github.com/robertfisk/USG/tags)
-
-Contact [the USG's developer](mailto:globotron@fastmail.com) if you need to customize the USG for a particular application. The developer is also available on a consultancy basis for other embedded or security-focused development work.
-
 ## Supported Devices
 The USG's firmware supports the following devices, at USB 1 speeds (12Mbps).
 * Mass Storage - Flash drives and hard drives, 512byte sectors and 2TB max
 * Mice - 4 buttons with scroll wheel
 * Keyboards - 101 keys
 
+## Get your own USG
+The USG v1.0 is available now from the [online store.](https://globotron.nz/)
+
+You can also [build your own USG v0.9](https://github.com/robertfisk/USG/wiki/Hardware-(DIY-v0.9)) from off-the-shelf development boards. Some assembly required.
+
+![](https://github.com/robertfisk/USG/blob/USG_0.9/Doc_images/USG.jpg)
+
 ## Need More Speed?
 The USG is performance-limited due to its USB 1 hardware. If you need to transfer large files from flash drives and hard drives, you need [the Armadillo](https://globotron.nz/products/armadillo-hardware-usb-firewall) instead. Based on the USG's proven open-source technology, the Armadillo is a next-gen device operating at USB 2.0 speed. Available exclusively through the [online store.](https://globotron.nz/products/armadillo-hardware-usb-firewall)
 
 ![](https://github.com/robertfisk/USG/blob/USG_0.9/Doc_images/Armadillo_image_1.jpg)
 
-## More Info
+## Made in New Zealand
+The USG is designed and assembled in New Zealand by a specialist in electronics, firmware, and secure technologies. To protect the integrity of this project the USG is manufactured locally, and production will never be outsourced to another country.
 
+As the USG firmware is open source, you do not need to trust the pre-loaded firmware. The truly paranoid are welcome to build their own firmware from one of the [tagged releases.](https://github.com/robertfisk/USG/tags)
+
+Contact [the USG's developer](mailto:info@globotron.nz) if you need to customize the USG for a particular application. The developer is also available on a consultancy basis for other embedded or security-focused development work.
+
+## More Info
 [**Technical Details for the Curious**](https://github.com/robertfisk/USG/wiki/Technical-Details-for-the-Curious)
 
 [**Firmware Development Environment**](https://github.com/robertfisk/USG/wiki/Firmware-Development-Environment)
