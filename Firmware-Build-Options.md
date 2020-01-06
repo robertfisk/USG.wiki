@@ -24,10 +24,13 @@ Comment out this option if you want to disable writes to mass storage devices.
 ```
 
 ### Read/Write indication on LEDs
-Comment out this option if you don't want the fault LEDs to rapid-blink during reads and writes to mass storage. Downstream blinks on reads, and Upstream blinks on writes. Or change the length of time they blink after a read or write event. The default is 3 seconds (3000 ms)
+Comment out this option if you don't want the fault LEDs to rapid-blink during reads and writes to mass storage. Or change the length of time they blink after a read or write event. The default is 3 seconds (3000 ms).
+
+Downstream blinks for reads, and Upstream blinks for writes.
 
 ```
 #define CONFIG_READ_FLASH_TIME_MS                           3000
+
 #define CONFIG_WRITE_FLASH_TIME_MS                          3000
 ```
 
