@@ -2,11 +2,8 @@ The USG firmware supports mass storage devices, keyboards and mice, as well as d
 
 The build configuration is stored in these files:
 
-```
-Upstream/Inc/build_config.h
-
-Downstream/Inc/build_config.h
-```
+* [Upstream/Inc/build_config.h](https://github.com/robertfisk/USG/blob/USG_1.0/Upstream/Inc/build_config.h)
+* [Downstream/Inc/build_config.h](https://github.com/robertfisk/USG/blob/USG_1.0/Downstream/Inc/build_config.h)
 
 Remember to set the same options in both Upstream and Downstream. See [this comment](https://github.com/robertfisk/USG/issues/3#issuecomment-286888048) for the reasons why. 
 
@@ -24,6 +21,14 @@ Comment out this option if you want to disable writes to mass storage devices.
 
 ```
 #define CONFIG_MASS_STORAGE_WRITES_PERMITTED
+```
+
+### Read/Write indication on LEDs
+Comment out this option if you don't want the fault LEDs to rapid-blink during reads and writes to mass storage. Downstream blinks on reads, and Upstream blinks on writes. Or change the length of time they blink after a read or write event. The default is 3 seconds (3000 ms)
+
+```
+#define CONFIG_READ_FLASH_TIME_MS                           3000
+#define CONFIG_WRITE_FLASH_TIME_MS                          3000
 ```
 
 ### HID Bot Detection
