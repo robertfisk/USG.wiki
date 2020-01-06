@@ -3,7 +3,7 @@ This page will help you install and configure a development environment for the 
 Note: The instructions below are written with minimal testing. I may have forgotten something!
 
 ## Install firmware development environment
-1. Follow the excellent documentation to [install GNU ARM Eclipse](http://gnuarmeclipse.github.io/install/). You will need the ARM Toolchain, Windows Build Tools if you run Windows, OpenOCD, Eclipse CDT, and the GNU ARM Eclipse plugins. And finally set up a new workspace according to the instructions.
+1. Follow the excellent documentation to [install GNU MCU Eclipse](https://gnu-mcu-eclipse.github.io/install/). You will need the ARM Toolchain, Windows Build Tools if you run Windows, OpenOCD, Eclipse CDT, and the GNU ARM Eclipse plugins. And finally set up a new workspace according to the instructions.
 
 2. Clone the USG repository, and make sure you checkout the correct branch. Use the USG_0.9 branch if you have made your own v0.9 hardware, or the USG_1.0 branch if you have purchased v1.0 hardware.
 
