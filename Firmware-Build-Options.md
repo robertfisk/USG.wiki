@@ -34,6 +34,8 @@ Comment out this option if you don't want the fault LEDs to rapid-blink during r
 ### HID Bot Detection
 This option is a defense against [type 3 bad USB attacks](https://github.com/robertfisk/USG/wiki/Technical-Details-for-the-Curious#type-3-attacks-evil-functionality-in-plain-sight). It measures the randomness of inputs arriving from keyboards and mice to determine whether the user is a genuine human or a bot.
 
+Bot detection is performed in the Upstream processor, so make these changes in Upstream's build_config.h.
+
 ```
 #define CONFIG_KEYBOARD_BOT_DETECT_ENABLED
 #define CONFIG_MOUSE_BOT_DETECT_ENABLED
