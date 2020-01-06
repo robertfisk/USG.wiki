@@ -1,4 +1,3 @@
-*** Hardware configuration
 Each USG has two indicator LEDs. The colour and position of these LEDs varies between versions.
 
 *USG v0.9:* Each Olimex development board has a green 'Status' LED near the USB connector.
